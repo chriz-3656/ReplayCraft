@@ -22,14 +22,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: maven
 
       - name: Verify release jar exists
+        shell: bash
         run: test -f release/ReplayCraft-1.0.0.jar
 
-      - name: Upload release jar
+      - name: Create or update GitHub release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v1.0.0
+          name: ReplayCraft v1.0.0 - Stable PNX Release
           files: release/ReplayCraft-1.0.0.jar
-          generate_release_notes: true
           fail_on_unmatched_files: true
