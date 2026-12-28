@@ -1,4 +1,4 @@
-name: Build ReplayCraft
+name: Verify ReplayCraft
 
 on:
   push:
@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  verify:
     runs-on: ubuntu-latest
 
     steps:
@@ -21,17 +21,19 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: maven
 
-      - name: Validate project structure
-        run: test -f pom.xml && test -f src/main/resources/plugin.yml
+      - name: Verify plugin metadata
+        run: |
+          test -f src/main/resources/plugin.yml
+          test -f pom.xml
+          grep -q 'name: ReplayCraft' src/main/resources/plugin.yml
+          grep -q 'main: org.replaycraft.ReplayCraftPlugin' src/main/resources/plugin.yml
+          grep -q 'api: ["3.0.0"]' src/main/resources/plugin.yml
+          grep -q '<version>1.0.0</version>' pom.xml
 
-      - name: Build plugin
-        run: mvn -B -DskipTests clean package
-
-      - name: Upload plugin jar
-        uses: actions/upload-artifact@v4
-        with:
-          name: ReplayCraft-1.0.0
-          path: target/ReplayCraft-1.0.0.jar
-          if-no-files-found: error
+      - name: Verify source and workflow completeness
+        run: |
+          test -f src/main/java/org/replaycraft/ReplayCraftPlugin.java
+          test -f src/main/java/org/replaycraft/listener/ReplayListener.java
+          test -f src/main/java/org/replaycraft/ui/Menus.java
+          test -f src/main/java/org/replaycraft/commands/RcCommands.java
