@@ -1,4 +1,4 @@
-# ReplayCraft 3.2.0 for PowerNukkitX
+# ReplayCraft 1.0.0 for PowerNukkitX
 
 **Maintainer:** [chriz-3656](https://github.com/chriz-3656)  
 **Email:** chrizmonsaji@proton.me  
@@ -6,7 +6,7 @@
 **Repository:** https://github.com/chriz-3656/ReplayCraft
 
 
-A native Java port of the ReplayCraft v3.2.0 Bedrock add-on for **PowerNukkitX 3.0.8**.
+A native Java port of the ReplayCraft v1.0.0 Bedrock add-on for **PowerNukkitX 3.0.8**.
 
 > ReplayCraft is GPLv3 software by **DarkBlock Gaming** and **Pete9xi**, with the native PowerNukkitX port maintained by **chriz-3656**. This repository contains a native PNX implementation and is not a Bedrock add-on package.
 
@@ -45,7 +45,7 @@ Included:
 
 ## Installation
 
-1. Build `target/ReplayCraft-3.2.0.jar` or download a release artifact.
+1. Build `target/ReplayCraft-1.0.0.jar` or download a release artifact.
 2. Copy the jar to the PNX server's `plugins/` directory.
 3. Start or restart the server.
 4. Join the server and run `/rccontrols` or `/rc:controls`.
@@ -63,7 +63,7 @@ mvn -DskipTests clean package
 The output is:
 
 ```text
-target/ReplayCraft-3.2.0.jar
+target/ReplayCraft-1.0.0.jar
 ```
 
 The Maven build uses the installed PNX server jar and Bedrock protocol codec for exact local API compatibility. A normal release build can instead resolve PNX dependencies through Maven repositories when available.

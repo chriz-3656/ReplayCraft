@@ -1,5 +1,5 @@
 param(
-    [string]$Jar = "$PSScriptRoot\..\target\ReplayCraft-3.2.0.jar",
+    [string]$Jar = "$PSScriptRoot\..\target\ReplayCraft-1.0.0.jar",
     [string]$JavaHome = "C:\Users\saurav\AppData\Local\Temp\opencode\jdk\jdk-21.0.13.1+2"
 )
 
@@ -44,7 +44,7 @@ Push-Location "$env:TEMP\replaycraft-plugin-check"
 Pop-Location
 
 $descriptor = Get-Content "$env:TEMP\replaycraft-plugin-check\plugin.yml" -Raw
-foreach ($requiredText in @('main: org.replaycraft.ReplayCraftPlugin', 'api: ["3.0.0"]', 'version: 3.2.0')) {
+foreach ($requiredText in @('main: org.replaycraft.ReplayCraftPlugin', 'api: ["3.0.0"]', 'version: 1.0.0')) {
     if ($descriptor -notmatch [regex]::Escape($requiredText)) {
         throw "Invalid plugin.yml field: $requiredText"
     }
