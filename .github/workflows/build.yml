@@ -23,13 +23,14 @@ jobs:
           java-version: '21'
 
       - name: Verify plugin metadata
+        shell: bash
         run: |
           test -f src/main/resources/plugin.yml
           test -f pom.xml
-          grep -q 'name: ReplayCraft' src/main/resources/plugin.yml
-          grep -q 'main: org.replaycraft.ReplayCraftPlugin' src/main/resources/plugin.yml
-          grep -q 'api: ["3.0.0"]' src/main/resources/plugin.yml
-          grep -q '<version>1.0.0</version>' pom.xml
+          grep -F 'name: ReplayCraft' src/main/resources/plugin.yml
+          grep -F 'main: org.replaycraft.ReplayCraftPlugin' src/main/resources/plugin.yml
+          grep -F 'api: ["3.0.0"]' src/main/resources/plugin.yml
+          grep -F '<version>1.0.0</version>' pom.xml
 
       - name: Verify source and workflow completeness
         run: |
