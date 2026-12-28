@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.replaycraft</groupId>
+    <artifactId>replaycraft</artifactId>
+    <version>3.2.0</version>
+    <packaging>jar</packaging>
+    <name>ReplayCraft</name>
+    <description>Native PowerNukkitX port of the ReplayCraft v3.2.0 Bedrock add-on.</description>
+    <url>https://github.com/chriz-3656/ReplayCraft</url>
+
+    <developers>
+        <developer>
+            <id>chriz-3656</id>
+            <name>chriz-3656</name>
+            <email>chrizmonsaji@proton.me</email>
+            <url>https://github.com/chriz-3656</url>
+            <roles>
+                <role>maintainer</role>
+                <role>developer</role>
+            </roles>
+        </developer>
+    </developers>
+
+    <licenses>
+        <license>
+            <name>GNU General Public License, Version 3</name>
+            <url>https://www.gnu.org/licenses/gpl-3.0.html</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <scm>
+        <connection>scm:git:https://github.com/chriz-3656/ReplayCraft.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/chriz-3656/ReplayCraft.git</developerConnection>
+        <url>https://github.com/chriz-3656/ReplayCraft</url>
+    </scm>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>21</maven.compiler.release>
+        <pnx.version>3.0.8-SNAPSHOT</pnx.version>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>powernukkitx-releases</id>
+            <url>https://repo.powernukkitx.org/releases</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.powernukkitx</groupId>
+            <artifactId>server</artifactId>
+            <version>${pnx.version}</version>
+            <scope>system</scope>
+            <systemPath>C:\Users\saurav\.m2\repository\org\powernukkitx\server\3.0.8-SNAPSHOT\server-3.0.8-SNAPSHOT.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>org.powernukkitx.protocol</groupId>
+            <artifactId>bedrock-codec</artifactId>
+            <version>3.0.0.Beta8-SNAPSHOT</version>
+            <scope>system</scope>
+            <systemPath>C:\Users\saurav\.m2\repository\org\powernukkitx\protocol\bedrock-codec\3.0.0.Beta8-SNAPSHOT\bedrock-codec-3.0.0.Beta8-SNAPSHOT.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.14.0</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>ReplayCraft-${project.version}</finalName>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+                <includes>
+                    <include>plugin.yml</include>
+                </includes>
+            </resource>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>false</filtering>
+                <excludes>
+                    <exclude>plugin.yml</exclude>
+                </excludes>
+            </resource>
+        </resources>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <release>21</release>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

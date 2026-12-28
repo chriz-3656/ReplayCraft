@@ -1,0 +1,14 @@
+name: ReplayCraft
+main: org.replaycraft.ReplayCraftPlugin
+version: ${project.version}
+api: ["3.0.0"]
+author: chriz-3656, DarkBlock Gaming, Pete9xi
+description: Record, preview, edit and replay your builds and gameplay with cinematic cameras.
+website: https://github.com/chriz-3656/ReplayCraft
+permissions:
+  replaycraft.command:
+    description: Allows use of all ReplayCraft commands
+    default: true
+  replaycraft.admin:
+    description: Allows use of ReplayCraft admin commands
+    default: op
